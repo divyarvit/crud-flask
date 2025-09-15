@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <a href="{{ url_for('create') }}" class="btn btn-primary mb-3">Create new note</a>
+  {% if notes %}
+    <table class="table">
+      <thead><tr><th>ID</th><th>Title</th><th>Content</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for n in notes %}
+        <tr>
+          <td>{{ n.id }}</td>
+          <td>{{ n.title }}</td>
+          <td>{{ n.content }}</td>
+          <td>
+            <a href="{{ url_for('edit', id=n.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="post" action="{{ url_for('delete', id=n.id) }}" style="display:inline;">
+              <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this note?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No notes yet. Click Create to add one.</p>
+  {% endif %}
+{% endblock %}
